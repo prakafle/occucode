@@ -1,0 +1,14 @@
+#!/bin/bash
+#SBATCH --job-name=occ_gpu
+#SBATCH --constraint="a100|h200"
+#SBATCH --gpus=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=96G
+#SBATCH --time=06:00:00
+#SBATCH --output=/mnt/scratch/kaflepra/portfolio/logs/occ_gpu_%j.out
+# usage: sbatch hpcc/gpu.sb hpcc/full.sh   (or hpcc/smoke.sh)
+source /mnt/scratch/kaflepra/portfolio/occucode/hpcc/common.sh
+export HF_HUB_OFFLINE=1
+nvidia-smi -L
+set -e
+bash "${1:-hpcc/full.sh}"

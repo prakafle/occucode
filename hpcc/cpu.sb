@@ -1,0 +1,9 @@
+#!/bin/bash
+#SBATCH --job-name=occ_cpu
+#SBATCH --constraint=amd24
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=32G
+#SBATCH --time=01:00:00
+#SBATCH --output=/mnt/scratch/kaflepra/portfolio/logs/occ_cpu.out
+source /mnt/scratch/kaflepra/portfolio/occucode/hpcc/common.sh
+python -m pytest -q tests && python scripts/01_prepare.py && python scripts/02_baselines.py

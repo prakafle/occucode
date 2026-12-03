@@ -1,0 +1,17 @@
+{
+  "n": 1000,
+  "judge": "microsoft/phi-4",
+  "graded_system": "rerank_qwen3-8b",
+  "judge_accept_rate": 0.827,
+  "gold_correct_rate": 0.425,
+  "agreement": 0.55,
+  "cohen_kappa": 0.18040251343229208,
+  "judge_accepts_when_gold_wrong": 0.7408695652173913,
+  "judge_rejects_when_gold_right": 0.05647058823529412,
+  "judge_accepts_when_gold_wrong_but_same_broad_group": 0.8461538461538461,
+  "by_split": {
+    "test": 0.6042296072507553,
+    "test_unseen": 0.5272206303724928,
+    "edge": 0.51875
+  }
+}

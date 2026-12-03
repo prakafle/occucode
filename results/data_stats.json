@@ -1,0 +1,24 @@
+{
+  "occupations": 1016,
+  "unique_titles": 44679,
+  "titles_with_several_codes": 6377,
+  "unseen_occupations": 152,
+  "split_sizes": {
+    "train": 25567,
+    "test": 7305,
+    "test_unseen": 6372,
+    "cal": 3652,
+    "drop": 1783
+  },
+  "hard_share": {
+    "cal": 0.35323110624315446,
+    "test": 0.36153319644079396,
+    "test_unseen": 0.47630257376020085
+  },
+  "edge_sizes": {
+    "abbreviation": 500,
+    "typo": 500,
+    "posting_noise": 500,
+    "short_title": 500
+  }
+}

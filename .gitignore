@@ -1,0 +1,6 @@
+data/raw/
+data/*.zip
+models/
+*_ckpt/
+__pycache__/
+.pytest_cache/

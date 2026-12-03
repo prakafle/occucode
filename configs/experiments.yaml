@@ -1,0 +1,50 @@
+# One file drives every run. Change a model or setting here and rerun `make all` to refresh results/summary.md.
+seed: 0
+
+embedders:
+  base: BAAI/bge-base-en-v1.5          # off the shelf
+  finetuned: models/bge-base-occucode  # fine-tuned by scripts/03_train_embedder.py
+
+finetune:
+  base_model: BAAI/bge-base-en-v1.5
+  epochs: 2
+  batch_size: 128
+  lr: 2.0e-5
+  warmup_steps: 0.1             # a float means a fraction of all steps
+
+retrieval:
+  k: 10                     # candidates handed to the LLM
+  llm_retriever: finetuned_combined
+
+llms:
+  - name: qwen3-8b
+    hf: Qwen/Qwen3-8B
+  - name: qwen3-1.7b
+    hf: Qwen/Qwen3-1.7B
+
+rerank:
+  variants: [plain, examples]   # examples: each candidate also shows 3 training titles listed under it
+  n_samples: 5              # extra samples at temperature 0.7 for a self-consistency confidence
+  temperature: 0.7
+  max_tokens: 200
+
+agent:
+  max_steps: 5
+  max_tokens: 300
+  search_k: 5
+
+judge:
+  hf: microsoft/phi-4       # a different model family from the systems it grades
+  system: rerank_qwen3-8b
+  n: 1000
+
+# LLM runs use a fixed random sample of each set. Non-LLM systems use the full sets.
+llm_sample:
+  cal: 1500
+  test: 2000
+  test_unseen: 2000
+  edge: 2000
+
+risk_control:
+  alphas: [0.05, 0.10, 0.20] # target errors among accepted answers
+  delta: 0.1                # the target holds with probability 0.9
